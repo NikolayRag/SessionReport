@@ -50,7 +50,7 @@ class AppReport():
 
 
 	def index(self):
-		return FileResponse(BASE_DIR / self.index_fn)
+		return FileResponse(BASE_DIR / "static" / self.index_fn)
 
 
 
@@ -120,7 +120,7 @@ class AppReport():
 app_report = AppReport()
 
 app = FastAPI()
-app.mount("/static", StaticFiles(directory=BASE_DIR), name="static")
+app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
 @app.get("/", response_class=HTMLResponse)
 def index():
