@@ -1,0 +1,38 @@
+#toggleLog{
+	position:fixed;
+	top:10px;
+	right:10px;
+	z-index:1001;
+}
+
+#logPanel{
+	position:fixed;
+	top:0;
+	right:-420px;
+	width:400px;
+	height:100vh;
+
+	background:#222;
+	color:#ddd;
+
+	border-left:1px solid #666;
+
+	transition:right .25s;
+
+	display:flex;
+	flex-direction:column;
+}
+
+#logPanel.open{
+	right:0;
+}
+
+#log{
+	margin:0;
+	padding:10px;
+	overflow:auto;
+	white-space:pre-wrap;
+	word-break:break-word;
+	font-family:monospace;
+	flex:1;
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Report</title>
+
+<style>
+	body{font-family:sans-serif;max-width:900px;margin:30px auto}
+	input,textarea{width:100%;margin:4px 0}
+	table{width:100%;border-collapse:collapse;margin-top:20px}
+	td,th{border:1px solid #ccc;padding:6px}
+	button{margin:2px}
+</style>
+<link rel="stylesheet" href="/static/SessionReport.css">
+
+</head>
+
+<body>
+
+<button id="toggleLog" onclick="toggleLog()">📝 Log</button>
+
+<div id="logPanel">
+	<pre id="log"></pre>
+</div>
+
+
+<h2>Activity</h2>
+
+<input id=title placeholder="Title">
+<input id=minutes type=number placeholder="Minutes">
+<textarea id=note placeholder="Note"></textarea>
+<button onclick="save()">Save</button>
+
+<h2>Cards</h2>
+
+<table id=tbl></table>
+
+<h2>Report</h2>
+<div id=report></div>
+
+<script src="/static/SessionReport.js"></script>
+</body>
+</html>

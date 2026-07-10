@@ -1,0 +1,2 @@
+# SessionReport
+Investigation journal
