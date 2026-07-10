@@ -4,47 +4,73 @@
 <meta charset="utf-8">
 <title>Report</title>
 
-<style>
-    body{font-family:sans-serif;max-width:900px;margin:30px auto}
-    input, textarea{width:100%;margin:5px}
-    td,th{border:1px solid #ccc;padding:5px}
-    table{width:100%;border-collapse:collapse}
-</style>
-<link rel="stylesheet" href="/static/SessionReport.css">
+<link rel="stylesheet" href="/static/SessionReport_.css">
+<link rel="stylesheet" href="/static/SessionReport_log.css">
 
 </head>
 
 <body>
 
-<button id="toggleLog" onclick="toggleLog()">📝 Log</button>
+<button id="toggleLog" onclick="toggleLog()">Log</button>
 
 <div id="logPanel">
 	<pre id="log"></pre>
 </div>
 
 
-<h2>Activity</h2>
+<div class="shell">
+
+<header>
+    <div class="logo">ACTIVITY<span>/</span>LOG</div>
+    <div class="status">LOCAL STORAGE</div>
+</header>
+
+
+<section class="card">
 
 <input id="topic" placeholder="Топик">
+
 <textarea id="goals" placeholder="Цели"></textarea>
+
+<div class="grid">
 <textarea id="description1" placeholder="Описание 1"></textarea>
 <textarea id="description2" placeholder="Описание 2"></textarea>
+</div>
 
-<label>
-<input type="checkbox" id="timer" onchange="toggleTimer()">
- Работаю
+
+<label class="timer">
+    <input id="timer" type="checkbox" onchange="toggleTimer()">
+    <span></span>
+    <b>TRACK</b>
 </label>
 
-<br><br>
 
-<button onclick="save()">Сохранить</button>
+<button onclick="save()">SAVE</button>
 
-<h2>Cards</h2>
+</section>
 
-<table id=tbl></table>
 
-<h2>Report</h2>
-<div id=report></div>
+
+<section class="panel">
+
+<h2>ACTIVITY STREAM</h2>
+
+<table id="tbl"></table>
+
+</section>
+
+
+<section class="panel report">
+
+<h2>REPORT</h2>
+
+<div id="report"></div>
+
+</section>
+
+
+</div>
+
 
 <script src="/static/SessionReport.js"></script>
 </body>

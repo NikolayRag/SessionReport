@@ -1,0 +1,269 @@
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#07090d;
+    color:#d7e1ea;
+    font-family:
+        Inter,
+        "Segoe UI",
+        sans-serif;
+    letter-spacing:.04em;
+}
+
+
+.shell{
+    max-width:900px;
+    margin:50px auto;
+}
+
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+
+.logo{
+    font-size:22px;
+    font-weight:300;
+    letter-spacing:.2em;
+}
+
+
+.logo span{
+    color:#38d8ff;
+}
+
+
+.status{
+    font-size:11px;
+    color:#657384;
+}
+
+
+
+.card,
+.panel{
+
+    background:
+    linear-gradient(
+        145deg,
+        #10151d,
+        #090c11
+    );
+
+    border:1px solid #202b38;
+
+    padding:25px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 0 40px rgba(0,0,0,.5);
+
+}
+
+
+
+input,
+textarea{
+
+    width:100%;
+
+    background:#080b10;
+
+    border:1px solid #273442;
+
+    color:#e5eef7;
+
+    padding:14px;
+
+    margin-bottom:14px;
+
+    font-size:14px;
+
+    outline:none;
+
+}
+
+
+input:focus,
+textarea:focus{
+
+    border-color:#38d8ff;
+
+}
+
+
+textarea{
+
+    min-height:90px;
+
+    resize:vertical;
+
+}
+
+
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:14px;
+
+}
+
+
+
+.timer{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin:15px 0;
+
+    color:#38d8ff;
+
+}
+
+
+.timer input{
+
+    display:none;
+
+}
+
+
+.timer span{
+
+    width:38px;
+    height:20px;
+
+    border-radius:20px;
+
+    background:#263342;
+
+    position:relative;
+
+}
+
+
+.timer span:after{
+
+    content:"";
+
+    position:absolute;
+
+    width:16px;
+    height:16px;
+
+    top:2px;
+    left:2px;
+
+    background:#aaa;
+
+    border-radius:50%;
+
+    transition:.2s;
+
+}
+
+
+.timer input:checked + span{
+
+    background:#07394b;
+
+}
+
+
+.timer input:checked + span:after{
+
+    left:20px;
+
+    background:#38d8ff;
+
+}
+
+
+
+button{
+
+    background:none;
+
+    border:1px solid #38d8ff;
+
+    color:#38d8ff;
+
+    padding:12px 30px;
+
+    cursor:pointer;
+
+    letter-spacing:.15em;
+
+}
+
+
+button:hover{
+
+    background:#38d8ff;
+
+    color:#061017;
+
+}
+
+
+
+h2{
+
+    font-size:13px;
+
+    font-weight:400;
+
+    color:#738397;
+
+}
+
+
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+
+td,th{
+
+    border-bottom:1px solid #202b38;
+
+    padding:12px;
+
+    text-align:left;
+
+    font-size:13px;
+
+}
+
+
+
+@media(max-width:700px){
+
+.grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}

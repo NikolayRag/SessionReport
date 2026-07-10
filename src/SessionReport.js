@@ -1,9 +1,9 @@
 async function load(){
 
-    let data=await fetch("/activities").then(x=>x.json());
+    let data=await fetch("/activities").then(r=>r.json());
 
     let html=
-    "<tr><th>Топик</th><th>Время</th><th></th></tr>";
+    `<tr><th>TOPIC</th><th>TIME</th><th></th></tr>`;
 
     let total=0;
 
@@ -16,19 +16,21 @@ async function load(){
         html+=`
         <tr>
         <td>${x.topic}</td>
-        <td>${mins} мин</td>
+        <td>${mins} min</td>
         <td>
-        <button onclick="del(${x.id})">Удалить</button>
+        <button onclick="remove(${x.id})">×</button>
         </td>
         </tr>`;
     }
 
+
     tbl.innerHTML=html;
 
     report.innerHTML=
-        "Всего: "+total+" мин";
+        `<strong>${total}</strong> min total`;
 
 }
+
 
 
 async function save(){
@@ -51,11 +53,14 @@ async function save(){
 }
 
 
-async function del(id){
+async function remove(id){
 
-    await fetch("/activities/"+id,{
-        method:"DELETE"
-    });
+    await fetch(
+    	"/activities/"+id,
+    	{
+        	method:"DELETE"
+	    }
+	);
 
     load();
 }
@@ -69,8 +74,7 @@ function toggleTimer(){
 
     if(timer.checked){
         start=new Date();
-    }
-    else {
+    } else {
         let end=new Date();
 
         intervals.push({
@@ -87,17 +91,13 @@ function duration(text){
 
     let arr=JSON.parse(text);
 
-    let sum=0;
-
-    for(let x of arr){
-
-        let a=new Date(x.begin);
-        let b=new Date(x.end);
-
-        sum+=(b-a)/60000;
-    }
-
-    return Math.round(sum);
+    return Math.round(
+        arr.reduce(
+            (s,x)=>
+            s+(new Date(x.end)-new Date(x.begin))/60000,
+            0
+        )
+    );
 }
 
 
