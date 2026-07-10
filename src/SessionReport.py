@@ -13,9 +13,11 @@ BASE_DIR = Path(__file__).resolve().parent
 
 
 class Activity(BaseModel):
-	title: str
-	minutes: int
-	note: str
+	topic: str
+	goals: str
+	description1: str
+	description2: str
+	intervals: str = "[]"
 
 
 
@@ -37,9 +39,11 @@ class AppReport():
 			conn.execute("""
 			CREATE TABLE IF NOT EXISTS activities(
 				id INTEGER PRIMARY KEY AUTOINCREMENT,
-				title TEXT NOT NULL,
-				minutes INTEGER NOT NULL,
-				note TEXT NOT NULL
+				topic TEXT NOT NULL,
+				goals TEXT NOT NULL,
+				description1 TEXT NOT NULL,
+				description2 TEXT NOT NULL,
+				intervals TEXT NOT NULL
 			)
 			""")
 
@@ -60,15 +64,27 @@ class AppReport():
 
 	def add(self, a: Activity):
 		with self.db() as conn:
-			cur = conn.execute(
-				"INSERT INTO activities(title,minutes,note) VALUES(?,?,?)",
-				(a.title, a.minutes, a.note)
+			cur=conn.execute(
+				"""
+				INSERT INTO activities
+				(topic,goals,description1,description2,intervals)
+				VALUES(?,?,?,?,?)
+				""",
+				(
+					a.topic,
+					a.goals,
+					a.description1,
+					a.description2,
+					a.intervals
+				)
 			)
+
 			conn.commit()
 			return {"id": cur.lastrowid}
 
 
 
+	'''
 	def update(self, id: int, a: Activity):
 		with self.db() as conn:
 			cur = conn.execute(
@@ -79,7 +95,7 @@ class AppReport():
 			if cur.rowcount == 0:
 				raise HTTPException(404)
 			return {"ok": True}
-
+	'''
 
 
 	def delete(self, id: int):

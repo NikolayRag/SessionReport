@@ -1,57 +1,108 @@
 async function load(){
-	let items=await fetch('/activities').then(r=>r.json());
 
-	let t="<tr><th>Title</th><th>Minutes</th><th>Note</th><th></th></tr>";
+    let data=await fetch("/activities").then(x=>x.json());
 
-	let total=0;
-	let groups={};
+    let html=
+    "<tr><th>Топик</th><th>Время</th><th></th></tr>";
 
-	for(let x of items){
-		total+=x.minutes;
-		groups[x.title]=(groups[x.title]||0)+x.minutes;
+    let total=0;
 
-		t+=`
-		<tr>
-			<td>${x.title}</td>
-			<td>${x.minutes}</td>
-			<td>${x.note}</td>
-			<td><button onclick="del(${x.id})">Delete</button></td>
-		</tr>`;
-	}
+    for(let x of data){
 
-	tbl.innerHTML=t;
+        let mins=duration(x.intervals);
 
-	let r="<b>Total:</b> "+total+" min<br><br>";
-	for(let k in groups)
-		r+=k+": "+groups[k]+" min<br>";
+        total+=mins;
 
-	report.innerHTML=r;
+        html+=`
+        <tr>
+        <td>${x.topic}</td>
+        <td>${mins} мин</td>
+        <td>
+        <button onclick="del(${x.id})">Удалить</button>
+        </td>
+        </tr>`;
+    }
+
+    tbl.innerHTML=html;
+
+    report.innerHTML=
+        "Всего: "+total+" мин";
+
 }
+
 
 async function save(){
-	await fetch('/activities',{
-		method:'POST',
-		headers:{'Content-Type':'application/json'},
-		body:JSON.stringify({
-			title:title.value,
-			minutes:+minutes.value,
-			note:note.value
-		})
-	});
 
-	title.value="";
-	minutes.value="";
-	note.value="";
+    await fetch("/activities",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            topic:topic.value,
+            goals:goals.value,
+            description1:description1.value,
+            description2:description2.value,
+            intervals:JSON.stringify(intervals)
+        })
+    });
 
-	load();
+    load();
 }
+
 
 async function del(id){
-	await fetch('/activities/'+id,{method:'DELETE'});
-	load();
+
+    await fetch("/activities/"+id,{
+        method:"DELETE"
+    });
+
+    load();
 }
 
+
+let intervals=[];
+let start=null;
+
+
+function toggleTimer(){
+
+    if(timer.checked){
+        start=new Date();
+    }
+    else {
+        let end=new Date();
+
+        intervals.push({
+            begin:start.toISOString(),
+            end:end.toISOString(),
+            comment:""
+        });
+
+        start=null;
+    }
+}
+
+function duration(text){
+
+    let arr=JSON.parse(text);
+
+    let sum=0;
+
+    for(let x of arr){
+
+        let a=new Date(x.begin);
+        let b=new Date(x.end);
+
+        sum+=(b-a)/60000;
+    }
+
+    return Math.round(sum);
+}
+
+
 load();
+
 
 //log
 
