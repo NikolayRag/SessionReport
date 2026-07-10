@@ -5,11 +5,10 @@
 <title>Report</title>
 
 <style>
-	body{font-family:sans-serif;max-width:900px;margin:30px auto}
-	input,textarea{width:100%;margin:4px 0}
-	table{width:100%;border-collapse:collapse;margin-top:20px}
-	td,th{border:1px solid #ccc;padding:6px}
-	button{margin:2px}
+    body{font-family:sans-serif;max-width:900px;margin:30px auto}
+    input, textarea{width:100%;margin:5px}
+    td,th{border:1px solid #ccc;padding:5px}
+    table{width:100%;border-collapse:collapse}
 </style>
 <link rel="stylesheet" href="/static/SessionReport.css">
 
@@ -26,10 +25,19 @@
 
 <h2>Activity</h2>
 
-<input id=title placeholder="Title">
-<input id=minutes type=number placeholder="Minutes">
-<textarea id=note placeholder="Note"></textarea>
-<button onclick="save()">Save</button>
+<input id="topic" placeholder="Топик">
+<textarea id="goals" placeholder="Цели"></textarea>
+<textarea id="description1" placeholder="Описание 1"></textarea>
+<textarea id="description2" placeholder="Описание 2"></textarea>
+
+<label>
+<input type="checkbox" id="timer" onchange="toggleTimer()">
+ Работаю
+</label>
+
+<br><br>
+
+<button onclick="save()">Сохранить</button>
 
 <h2>Cards</h2>
 
