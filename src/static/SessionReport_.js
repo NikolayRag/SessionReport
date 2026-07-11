@@ -66,59 +66,5 @@ async function remove(id){
 }
 
 
-let intervals=[];
-let start=null;
-
-
-function toggleTimer(){
-
-    if(timer.checked){
-        start=new Date();
-    } else {
-        let end=new Date();
-
-        intervals.push({
-            begin:start.toISOString(),
-            end:end.toISOString(),
-            comment:""
-        });
-
-        start=null;
-    }
-}
-
-function duration(text){
-
-    let arr=JSON.parse(text);
-
-    return Math.round(
-        arr.reduce(
-            (s,x)=>
-            s+(new Date(x.end)-new Date(x.begin))/60000,
-            0
-        )
-    );
-}
-
-
 load();
 
-
-//log
-
-const logPanel = document.getElementById("logPanel");
-const logElement = document.getElementById("log");
-
-function toggleLog(){
-	logPanel.classList.toggle("open");
-}
-
-async function refreshLog(){
-	const lines = await fetch("/log").then(r => r.json());
-
-	logElement.textContent = lines.join("\\n\\n");
-
-	logElement.scrollTop = logElement.scrollHeight;
-}
-
-setInterval(refreshLog, 1000);
